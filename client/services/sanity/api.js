@@ -1,6 +1,8 @@
 import sanityClient from '../sanity/sanity.js';
+import { demoFeatured, demoCategories } from './demoCatalog';
 
 export const getFeaturedEstablishment = () => {
+    if (!sanityClient) return Promise.resolve(demoFeatured);
     return sanityClient.fetch(
         `*[_type=='apresente']{
             ...,
@@ -18,6 +20,7 @@ export const getFeaturedEstablishment = () => {
 }
 
 export const getCategories = () => {
+    if (!sanityClient) return Promise.resolve(demoCategories);
     return sanityClient.fetch(
         `*[_type=='category']`
     );
@@ -25,6 +28,7 @@ export const getCategories = () => {
 }
 
 export const getFeaturedEstablishmentById = id => {
+    if (!sanityClient) return Promise.resolve(demoFeatured[0]);
     console.log("ID recebido:", id);
     return sanityClient.fetch(
         `*[_type=='apresente'&&_id==$id]
