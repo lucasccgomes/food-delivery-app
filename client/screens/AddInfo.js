@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { TextInput, View, Image, Text, TouchableOpacity, StatusBar, SafeAreaView, Dimensions} from 'react-native';
+import { Alert, TextInput, View, Image, Text, TouchableOpacity, StatusBar, SafeAreaView, Dimensions} from 'react-native';
 import firestore from '@react-native-firebase/firestore';
 import { useUser } from '../context/UserContext';
 import { themeColors } from '../theme';

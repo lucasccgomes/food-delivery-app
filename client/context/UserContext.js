@@ -1,7 +1,6 @@
 // No arquivo UserContext.js
-import React, { createContext, useState, useContext, useEffect, Modal } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
 import auth from '@react-native-firebase/auth';
-import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { Image, StatusBar, Text, TouchableOpacity, View } from 'react-native';
 import { themeColors } from '../theme';
 import firestore from '@react-native-firebase/firestore';
@@ -17,9 +16,6 @@ export const UserProvider = ({ children }) => {
   const [fraseLogin, setFraseLogin] = useState('');
   const [boasVindas, setBoasVindas] = useState('');
 
-  GoogleSignin.configure({
-    webClientId: '216264872510-sd38c2d73hlkdus13591s1ql05vpigoe.apps.googleusercontent.com',
-  });
 
   useEffect(() => {
     const docRef = firestore()
@@ -72,10 +68,12 @@ export const UserProvider = ({ children }) => {
   }, []);
 
 
-  const onGoogleButtonPress = async () => {
-    const { idToken } = await GoogleSignin.signIn();
-    const googleCredential = auth.GoogleAuthProvider.credential(idToken);
-    return auth().signInWithCredential(googleCredential);
+  const onDemoLogin = async () => {
+    try {
+      await auth().signInAnonymously();
+    } catch (error) {
+      console.error('Erro no login local:', error);
+    }
   };
 
   const signOut = async () => {
@@ -116,11 +114,11 @@ export const UserProvider = ({ children }) => {
       </View>
       <View className="border-t-2 border-white px-11 pt-5">
         <Text className="text-white mb-4">
-          Faça login com sua conta Google!
+          Entre com um usuário fictício no emulador local.
         </Text>
       </View>
       <TouchableOpacity
-        onPress={onGoogleButtonPress}
+        onPress={onDemoLogin}
         style={{ backgroundColor: themeColors.bgColor(1) }}
         className="p-3 rounded-full flex flex-row justify-center items-center"
       >
@@ -130,7 +128,7 @@ export const UserProvider = ({ children }) => {
         <Text className="text-white text-center font-bold text-lg"
 
         >
-          Fazer login
+          Entrar na demonstração
         </Text>
       </TouchableOpacity>
     </View>

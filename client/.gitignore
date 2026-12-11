@@ -64,3 +64,16 @@ node_modules/
 
 # dotenv environment variables file
 .env
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.expo/
+.firebaserc
+config.json
+google-services.json
+*service-account*.json
+*firebase-adminsdk*.json
+food-delivery-app-*-*.json
+*.pem
+*.key

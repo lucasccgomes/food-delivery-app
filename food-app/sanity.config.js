@@ -7,8 +7,8 @@ export default defineConfig({
   name: 'default',
   title: 'food-app',
 
-  projectId: 'rz2px94b',
-  dataset: 'production',
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID,
+  dataset: process.env.SANITY_STUDIO_DATASET || 'development',
 
   plugins: [structureTool(), visionTool()],
 
