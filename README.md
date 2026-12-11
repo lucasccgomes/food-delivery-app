@@ -54,7 +54,7 @@ A partir da raiz, em outro terminal:
 ```bash
 cd admin
 cp .env.example .env.local
-npm ci
+yarn install --frozen-lockfile
 npx expo start --port 8082
 ```
 
@@ -66,6 +66,6 @@ O catálogo funciona sem serviço remoto. Para editar conteúdo em um projeto Sa
 
 ## Validação
 
-A CI verifica os bundles Android; o teste em dispositivo/emulador deve ser realizado manualmente. Este projeto legado não é uma aplicação pronta para produção. Os scripts antigos de pagamento foram retirados da versão atual por conterem credenciais e não devem ser recuperados do histórico. Revogue as credenciais antigas nos respectivos provedores.
+A CI verifica os bundles Android e a geração do projeto nativo do cliente; o teste em dispositivo/emulador deve ser realizado manualmente. Este projeto legado não é uma aplicação pronta para produção. Os scripts antigos de pagamento foram retirados da versão atual por conterem credenciais e não devem ser recuperados do histórico. Revogue as credenciais antigas nos respectivos provedores.
 
 Não use dados reais, contas pessoais ou pagamentos reais no laboratório.
