@@ -4,7 +4,6 @@ import * as Icon from "react-native-feather";
 import { themeColors } from '../theme';
 import { useNavigation } from '@react-navigation/native';
 import { useSelector } from 'react-redux';
-import { handleIntegrationMP } from '../services/mercadopago/pagamentoService';
 import { WebView } from 'react-native-webview';
 import { useUser } from '../context/UserContext';
 import firestore from '@react-native-firebase/firestore';
@@ -78,7 +77,7 @@ export default function Pay() {
                         setNameUid(data.NomeDoUsuario);
                         setNameUsuario(data.Nome_2);
                         setRetiradaEntrega(data.RetiradaEntrega)
-                        const items = data.itemsDoPedido.map(item => ({
+                        const items = (data.itemsDoPedido || []).map(item => ({
                             quantity: item.quantity,
                             title: item.title,
                             _id: item._id,
@@ -251,35 +250,7 @@ export default function Pay() {
     };
 
     const handleBuy = async (selectedPaymentMethod, setPaymentUrl, setIsModalVisible, navigation, userId) => {
-        if (!selectedPaymentMethod) {
-        } else {
-            const url = await handleIntegrationMP(selectedPaymentMethod, valorTotalComTaxa, paymentDetails.title, paymentDetails.description, paymentDetails.categoria, userId);
-            if (url) {
-                setPaymentUrl(url);
-                setIsModalVisible(true);
-
-                const prefId = extractPrefIdFromUrl(url);
-
-                if (prefId) {
-                    const paymentStatus = await waitAndCheckPaymentStatus(userId, prefId);
-                    setIsModalVisible(false);
-                    console.log('Tentando navegar para PagamentoStatus', paymentStatus);
-                    if (paymentStatus === 'approved') {
-                        await updateStock(orderItems);
-                        navigation.reset({
-                            index: 0,
-                            routes: [{ name: 'PagamentoStatus', params: { prefId } }],
-                        });
-                        dispatch(emptyCart());
-                    } else {
-                        console.log('Pagamento não aprovado ou erro na verificação.');
-                    }
-                } else {
-                    console.log('Não foi possível extrair o pref_id da URL.');
-                }
-            } else {
-            }
-        }
+        Alert.alert('Modo local', 'Pagamentos online estão desativados. Selecione Dinheiro para testar um pedido fictício.');
     };
 
     const updateStock = async (orderItems) => {

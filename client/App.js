@@ -1,3 +1,4 @@
+import './services/localFirebase';
 // No arquivo App.js
 import React from 'react';
 import { Provider as ReduxProvider } from 'react-redux';

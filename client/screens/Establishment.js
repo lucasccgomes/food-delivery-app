@@ -77,17 +77,7 @@ export default function Establishment() {
   };
   
 
-  useEffect(() => {
-    requestUserPermission();
-  }, []);
-
-  useEffect(() => {
-    requestUserPermission().then(token => {
-      if (token) {
-        scheduleNotifications();
-      }
-    });
-  }, []);
+  // Notificações externas e agendadas ficam desativadas na demonstração local.
   
   const scheduleNotifications = async () => {
     // Defina os horários de notificação
@@ -119,9 +109,10 @@ export default function Establishment() {
   
 
   useEffect(() => {
-    const id = '4d3f01bc-5a6f-4ac4-a190-0f592563b3e8';//id fixo do estabelecimento
+    const id = process.env.EXPO_PUBLIC_SANITY_FEATURED_ID || 'demo-featured';
     getFeaturedEstablishmentById(id).then(data => {
-      const estabelecimento = data.estabelecimento[0];
+      const estabelecimento = data?.estabelecimento?.[0];
+      if (!estabelecimento) return;
       setItem(estabelecimento);
       if (estabelecimento && estabelecimento._id) {
         dispatch(setEstablishment(estabelecimento));
@@ -156,7 +147,7 @@ export default function Establishment() {
           } else {
             produtoRef.set({
               nome: produto.name,
-              qtdEstoque: 0,
+              qtdEstoque: 20,
             });
           }
         });

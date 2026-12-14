@@ -23,21 +23,15 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "googleServicesFile": "./google-services.json",
+      "googleServicesFile": "./google-services.demo.json",
       "package": "com.lucasccgomes.client"
     },
     "plugins": [
-      "@react-native-google-signin/google-signin",
       "@react-native-firebase/app",
       "@react-native-firebase/auth"
     ],
     "web": {
       "favicon": "./assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "ad6ed08c-74c1-4684-97ce-1a21957def8a"
-      }
     }
   }
 }

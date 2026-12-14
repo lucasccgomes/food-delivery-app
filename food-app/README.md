@@ -1,11 +1,14 @@
-# Sanity Blogging Content Studio
+# Sanity Content Studio
 
-Congratulations, you have now installed the Sanity Content Studio, an open source real-time content editing environment connected to the Sanity backend.
+Optional content studio for the delivery app. The local mobile demo uses a fictional catalog and does not require Sanity.
 
-Now you can do the following things:
+To work with your own Sanity project, register a project and development dataset, then:
 
-- [Read “getting started” in the docs](https://www.sanity.io/docs/introduction/getting-started?utm_source=readme)
-- Check out the example frontend: [React/Next.js](https://github.com/sanity-io/tutorial-sanity-blog-react-next)
-- [Read the blog post about this template](https://www.sanity.io/blog/build-your-own-blog-with-sanity-and-next-js?utm_source=readme)
-- [Join the community Slack](https://slack.sanity.io/?utm_source=readme)
-- [Extend and build plugins](https://www.sanity.io/docs/content-studio/extending?utm_source=readme)
+```bash
+yarn install --frozen-lockfile
+cp .env.example .env.local
+# Fill in your own project ID and dataset.
+yarn dev
+```
+
+Configure the same dataset and featured document ID in the client environment if you want to use it. Do not use the original project's data or deploy from this repository as part of local development.

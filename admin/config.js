@@ -1,18 +1,12 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore } from "firebase/firestore"
+import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyCS8jvOj-PeVpJvO_jI7JJG4mudLBi2x50",
-  authDomain: "food-delivery-app-413414.firebaseapp.com",
-  projectId: "food-delivery-app-413414",
-  storageBucket: "food-delivery-app-413414.appspot.com",
-  messagingSenderId: "216264872510",
-  appId: "1:216264872510:web:dff2f4ed1cd85e395fb76f",
-  measurementId: "G-6W74XW1JGM"
-};
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore();
-  
-  export {
-    db
-  }
+const app = initializeApp({
+  apiKey: "demo-only",
+  projectId: "demo-food-delivery",
+  appId: "1:000000000000:web:0000000000000000000000"
+});
+const db = getFirestore(app);
+connectFirestoreEmulator(db, process.env.EXPO_PUBLIC_EMULATOR_HOST || '10.0.2.2', 8080);
+
+export { db };
